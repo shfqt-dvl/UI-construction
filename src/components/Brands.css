@@ -1,34 +1,45 @@
 .brands-section {
-    padding: 55px 0;
-    background: #fff;
+    width: 100%;
+    padding: 24px 0 20px;
+    background: #f7f9fc;
     overflow: hidden;
+    border-top: 1px solid rgba(16, 40, 62, 0.08);
+    border-bottom: 1px solid rgba(16, 40, 62, 0.08);
 }
 
+/* Compact heading */
 .brands-heading {
     text-align: center;
-    padding: 0 20px;
-    margin-bottom: 32px;
+    padding: 0 16px;
+    margin-bottom: 10px;
 }
 
 .brands-heading span {
-    color: #d62828;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    display: block;
+    color: #b38b4d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    margin-bottom: 3px;
 }
 
 .brands-heading h2 {
-    color: #202124;
-    font-size: clamp(26px, 3vw, 38px);
-    margin: 10px 0;
+    color: #10283e;
+    font-size: clamp(21px, 2.3vw, 29px);
+    line-height: 1.15;
+    font-weight: 800;
+    margin: 0 0 4px;
+    letter-spacing: -0.5px;
 }
 
 .brands-heading p {
-    color: #666;
-    font-size: 15px;
+    color: #647386;
+    font-size: 12px;
+    line-height: 1.4;
     margin: 0;
 }
 
+/* Horizontal slider - existing functionality preserved */
 .brands-slider {
     width: 100%;
     overflow-x: auto;
@@ -58,14 +69,15 @@
     width: max-content;
 }
 
+/* Brand logos */
 .brand-item {
-    flex: 0 0 180px;
-    width: 180px;
-    height: 100px;
+    flex: 0 0 165px;
+    width: 165px;
+    height: 76px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 18px 25px;
+    padding: 12px 22px;
     box-sizing: border-box;
     text-decoration: none;
     cursor: pointer;
@@ -76,8 +88,8 @@
     display: block;
     width: 100%;
     height: 100%;
-    max-width: 135px;
-    max-height: 64px;
+    max-width: 125px;
+    max-height: 52px;
     object-fit: contain;
     pointer-events: none;
     -webkit-user-drag: none;
@@ -89,28 +101,55 @@
 }
 
 .brand-item:focus-visible {
-    outline: 2px solid #d62828;
+    outline: 2px solid #b38b4d;
 }
 
-@media (max-width: 600px) {
+/* Tablet */
+@media (max-width: 900px) {
     .brands-section {
-        padding: 40px 0;
-    }
-
-    .brands-heading {
-        margin-bottom: 22px;
+        padding: 21px 0 17px;
     }
 
     .brand-item {
-        flex-basis: 135px;
-        width: 135px;
-        height: 82px;
-        padding: 14px 18px;
+        flex-basis: 150px;
+        width: 150px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .brands-section {
+        padding: 18px 0 14px;
+    }
+
+    .brands-heading {
+        margin-bottom: 8px;
+    }
+
+    .brands-heading span {
+        font-size: 9px;
+        letter-spacing: 1.8px;
+    }
+
+    .brands-heading h2 {
+        font-size: 22px;
+        margin-bottom: 3px;
+    }
+
+    .brands-heading p {
+        font-size: 11px;
+    }
+
+    .brand-item {
+        flex-basis: 125px;
+        width: 125px;
+        height: 65px;
+        padding: 10px 16px;
     }
 
     .brand-item img {
-        max-width: 105px;
-        max-height: 52px;
+        max-width: 100px;
+        max-height: 45px;
     }
 }
 

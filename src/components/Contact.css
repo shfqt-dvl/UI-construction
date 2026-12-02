@@ -1,10 +1,11 @@
 /* =========================================
-   CONTACT SECTION — RESPONSIVE & PROFESSIONAL
+   CONTACT SECTION
+   MUSHAD - NAVY / GOLD / WHITE
 ========================================= */
 
 .contact-section {
     width: 100%;
-    padding: 64px 20px 56px;
+    padding: 45px 20px 56px;
     background: #f8fafc;
     overflow: hidden;
 }
@@ -15,44 +16,64 @@
     margin: 0 auto;
 }
 
-/* Section heading */
+/* =====================================
+   CONTACT SECTION HEADING
+   LEFT ALIGNED - NAVY / GOLD
+===================================== */
 
 .contact-section .section-heading {
-    max-width: 650px;
-    margin: 0 auto 32px;
-    text-align: center;
+    padding-left: clamp(15px, 2vw, 30px);
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 42px;
+    text-align: left;
 }
 
-.contact-section .eyebrow {
-    display: inline-block;
-    margin-bottom: 10px;
-    color: #d62828;
-    font-size: 12px;
+.contact-section .section-heading .eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: #b58b42;
+    font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 2px;
+    text-align: left;
 }
 
 .contact-section .section-heading h2 {
-    margin: 0 0 12px;
-    color: #202124;
-    font-size: clamp(30px, 3.2vw, 42px);
-    font-weight: 800;
+    margin: 0 0 14px;
+    color: #08264a;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 900;
     line-height: 1.15;
+    text-align: left;
 }
 
 .contact-section .section-heading h2 span {
-    color: #d62828;
+    color: #d6ad60;
 }
 
 .contact-section .section-heading p {
-    margin: 0 auto;
-    max-width: 540px;
+    max-width: 650px;
+    margin: 0;
     color: #64748b;
-    font-size: 15px;
-    line-height: 1.65;
+    font-size: 1rem;
+    line-height: 1.7;
+    text-align: left;
 }
 
-/* Main layout */
+/* GOLD ACCENT LINE */
+
+.contact-section .section-heading::after {
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-top: 18px;
+    content: "";
+    background: #d6ad60;
+    border-radius: 3px;
+}
+
+/* MAIN LAYOUT */
 
 .contact-grid {
     display: grid;
@@ -62,7 +83,7 @@
     width: 100%;
 }
 
-/* Contact cards */
+/* CONTACT CARDS */
 
 .contact-info {
     display: flex;
@@ -85,6 +106,7 @@
     border: 1px solid #e8edf2;
     border-radius: 14px;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.035);
+
     transition:
         transform 0.25s ease,
         border-color 0.25s ease,
@@ -93,7 +115,7 @@
 
 .contact-card:hover {
     transform: translateY(-3px);
-    border-color: #d62828;
+    border-color: #d6ad60;
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
 }
 
@@ -104,8 +126,8 @@
     justify-content: center;
     width: 46px;
     height: 46px;
-    color: #d62828;
-    background: #fff0f0;
+    color: #d6ad60;
+    background: #fbf5e9;
     border-radius: 12px;
 }
 
@@ -124,7 +146,7 @@
 }
 
 .contact-card strong {
-    color: #202124;
+    color: #08264a;
     font-size: 15px;
     font-weight: 750;
 }
@@ -143,11 +165,11 @@
 }
 
 .contact-card:hover .contact-arrow {
-    color: #d62828;
+    color: #d6ad60;
     transform: translate(2px, -2px);
 }
 
-/* Map panel */
+/* MAP PANEL */
 
 .map-panel {
     position: relative;
@@ -173,7 +195,7 @@
     border: 0;
 }
 
-/* Store information overlay */
+/* STORE INFORMATION OVERLAY */
 
 .map-content {
     position: absolute;
@@ -196,14 +218,14 @@
     width: 44px;
     height: 44px;
     margin-bottom: 12px;
-    color: #d62828;
-    background: #fff0f0;
+    color: #d6ad60;
+    background: #fbf5e9;
     border-radius: 12px;
 }
 
 .map-content h3 {
     margin: 0 0 8px;
-    color: #202124;
+    color: #08264a;
     font-size: 21px;
     font-weight: 800;
 }
@@ -215,6 +237,8 @@
     line-height: 1.7;
 }
 
+/* MAP BUTTON */
+
 .map-content .btn-primary {
     display: inline-flex;
     align-items: center;
@@ -222,22 +246,29 @@
     gap: 9px;
     min-height: 43px;
     padding: 11px 17px;
-    color: #ffffff;
+
+    color: #08264a;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     text-decoration: none;
-    background: #d62828;
-    border: 1px solid #d62828;
+
+    background: #d6ad60;
+    border: 1px solid #d6ad60;
     border-radius: 9px;
-    transition: background 0.2s ease, transform 0.2s ease;
+
+    transition: background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .map-content .btn-primary:hover {
     transform: translateY(-2px);
-    background: #b91f1f;
+    color: #ffffff;
+    background: #b88b3e;
+    border-color: #b88b3e;
 }
 
-/* Smaller desktop and laptop */
+/* SMALLER DESKTOP AND LAPTOP */
 
 @media (max-width: 1024px) {
     .contact-section {
@@ -281,7 +312,7 @@
     }
 }
 
-/* Tablet */
+/* TABLET */
 
 @media (max-width: 760px) {
     .contact-section {
@@ -316,24 +347,35 @@
     }
 }
 
-/* Mobile */
+/* MOBILE */
 
 @media (max-width: 480px) {
     .contact-section {
         padding: 36px 13px;
     }
 
-    .contact-section .eyebrow {
+    .contact-section .section-heading {
+        margin-bottom: 28px;
+    }
+
+    .contact-section .section-heading .eyebrow {
         font-size: 10px;
         letter-spacing: 1.5px;
     }
 
     .contact-section .section-heading h2 {
-        font-size: 30px;
+        font-size: 28px;
     }
 
     .contact-section .section-heading p {
         font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .contact-section .section-heading::after {
+        width: 38px;
+        height: 2px;
+        margin-top: 14px;
     }
 
     .contact-card {
@@ -412,7 +454,7 @@
     }
 }
 
-/* Reduced motion accessibility */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -423,6 +465,30 @@
     }
 }
 
+/* SCROLL POSITION */
+
 #contact {
     scroll-margin-top: 0px;
+}
+
+/* CONTACT HEADING - BALANCED SIZE */
+
+.contact-section .section-heading h2 {
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+@media (max-width: 760px) {
+    .contact-section .section-heading h2 {
+        font-size: clamp(2rem, 7vw, 2.7rem);
+        line-height: 1.12;
+    }
+}
+
+@media (max-width: 420px) {
+    .contact-section .section-heading h2 {
+        font-size: 28px;
+    }
 }

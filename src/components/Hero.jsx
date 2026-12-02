@@ -78,7 +78,7 @@ export default function Hero() {
             id="home"
             aria-label="Mushad Construction and Hardware Store"
         >
-            {/* BACKGROUND SLIDER */}
+            {/* BACKGROUND IMAGE SLIDER */}
             <div className="hero-background" aria-hidden="true">
                 <div
                     className={`hero-slider-track ${transitionEnabled ? "slider-animated" : "slider-reset"
@@ -90,7 +90,10 @@ export default function Hero() {
                     }}
                 >
                     {allSlides.map((slide, index) => (
-                        <div className="hero-slide" key={`${slide.src}-${index}`}>
+                        <div
+                            className="hero-slide"
+                            key={`${slide.src}-${index}`}
+                        >
                             <img
                                 src={slide.src}
                                 alt=""
@@ -103,31 +106,106 @@ export default function Hero() {
                 </div>
             </div>
 
-            {/* IMAGE OVERLAY */}
+            {/* DARK IMAGE OVERLAY */}
             <div className="hero-overlay" aria-hidden="true" />
 
-            {/* LEFT SIDE HERO CONTENT */}
-            <div className="hero-content">
-                <h1 className="hero-heading">
-                    Building Beyond
-                    <br />
-                    Expectations
-                </h1>
+            {/* MAIN HERO CONTAINER */}
+            <div className="hero-container">
 
-                <div className="hero-buttons">
-                    <a href="#products" className="btn btn-primary">
-                        Explore Products
-                        <ArrowRight size={18} aria-hidden="true" />
-                    </a>
+                {/* TOP CONTENT: LEFT + RIGHT */}
+                <div className="hero-main">
 
-                    <a href="#contact" className="btn btn-secondary">
-                        <Phone size={17} aria-hidden="true" />
-                        Contact Us
-                    </a>
+                    {/* LEFT SIDE: MAIN HEADING */}
+                    <div className="hero-left">
+                        <span className="hero-eyebrow">
+                            MUSHAD CONSTRUCTION
+                        </span>
+
+                        <h1 className="hero-heading">
+                            <span>Building</span>
+                            <span>Beyond</span>
+                            <span>Expectations.</span>
+                        </h1>
+                    </div>
+
+                    {/* RIGHT SIDE: BUSINESS INFORMATION */}
+                    <div className="hero-right">
+
+                        <div className="hero-project-info">
+                            <span className="hero-info-label">
+                                BUILT WITH PURPOSE · MADE TO LAST
+                            </span>
+
+                            <h2 className="hero-subheading">
+                                CONSTRUCTION · MATERIALS · SOLUTIONS
+                            </h2>
+                        </div>
+
+                        <p className="hero-description">
+                            From quality building materials to dependable
+                            construction solutions, we bring strength,
+                            precision and reliability to every project.
+                        </p>
+
+                        {/* CALL TO ACTION BUTTONS */}
+                        <div className="hero-buttons">
+                            <a
+                                href="#products"
+                                className="hero-btn hero-btn-primary"
+                            >
+                                <span>Explore Our Solutions</span>
+                                <ArrowRight
+                                    size={18}
+                                    aria-hidden="true"
+                                />
+                            </a>
+
+                            <a
+                                href="#contact"
+                                className="hero-btn hero-btn-secondary"
+                            >
+                                <Phone size={17} aria-hidden="true" />
+                                <span>Get In Touch</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                {/* BOTTOM BUSINESS HIGHLIGHTS */}
+                <div className="hero-stats">
+
+                    <div className="hero-stat">
+                        <span className="hero-stat-value">100+</span>
+                        <span className="hero-stat-label">
+                            Quality Products
+                        </span>
+                    </div>
+
+                    <div className="hero-stat">
+                        <span className="hero-stat-value">Multiple</span>
+                        <span className="hero-stat-label">
+                            Building Solutions
+                        </span>
+                    </div>
+
+                    <div className="hero-stat">
+                        <span className="hero-stat-value">Reliable</span>
+                        <span className="hero-stat-label">
+                            Material Supply
+                        </span>
+                    </div>
+
+                    <div className="hero-stat">
+                        <span className="hero-stat-value">Quality</span>
+                        <span className="hero-stat-label">
+                            At Every Step
+                        </span>
+                    </div>
+
                 </div>
             </div>
 
-            {/* SLIDER DOTS */}
+            {/* SLIDER NAVIGATION DOTS */}
             <div className="hero-slider-dots" aria-label="Hero image navigation">
                 {slides.map((slide, index) => (
                     <button
@@ -140,7 +218,9 @@ export default function Hero() {
                         }
                         onClick={() => showSlide(index)}
                         aria-label={`Show construction image ${index + 1}`}
-                        aria-pressed={index === currentSlide % slides.length}
+                        aria-pressed={
+                            index === currentSlide % slides.length
+                        }
                     />
                 ))}
             </div>

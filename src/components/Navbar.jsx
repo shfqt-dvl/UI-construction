@@ -85,7 +85,7 @@ export default function Navbar() {
                 >
                     <img
                         className="shop-logo"
-                        src="/avatar.png"
+                        src="/images/logo2.png"
                         alt="Mushad Construction Logo"
                     />
 

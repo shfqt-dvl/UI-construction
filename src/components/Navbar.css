@@ -1,5 +1,6 @@
 /* =========================================
    MUSHAD CONSTRUCTION - NAVBAR
+   NAVY / GOLD / WHITE THEME
 ========================================= */
 
 .navbar {
@@ -26,29 +27,59 @@
    HOME PAGE - FULL TRANSPARENT
 ========================================= */
 
-.navbar.home-page {
+.navbar.home-page,
+.navbar.hero-transparent {
     background: transparent !important;
     box-shadow: none !important;
 }
 
 /* =========================================
-   OTHER PAGES - LIGHT BLACK BACKGROUND
+   INNER PAGES - NAVY BLUE
 ========================================= */
 
-.navbar.inner-page {
-    background: rgba(0, 0, 0, 0.55) !important;
-    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.12);
+.navbar.inner-page,
+.navbar.other-page {
+    background: rgba(8, 38, 74, 0.94) !important;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.14);
 }
 
-/* Scroll up on other pages */
-.navbar.inner-page.scrolling-up {
-    background: rgba(0, 0, 0, 0.65) !important;
+/* SCROLL UP - DEEP NAVY */
+
+.navbar.inner-page.scrolling-up,
+.navbar.other-page.scrolling-up {
+    background: rgba(5, 29, 58, 0.98) !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
 }
 
-/* Home remains transparent even while scrolling up */
+/* HOME ALWAYS TRANSPARENT */
+
 .navbar.home-page.scrolling-up {
     background: transparent !important;
     box-shadow: none !important;
+}
+
+/* =========================================
+   CONTENT NAVBAR - WHITE BACKGROUND
+========================================= */
+
+.navbar.content-navbar {
+    background: #ffffff !important;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Shop name - BLACK on content navbar */
+.navbar.content-navbar .brand-logo strong,
+.navbar.content-navbar .brand-logo small {
+    color: #000000 !important;
+}
+
+/* Navigation links */
+.navbar.content-navbar .nav-links>a {
+    color: #08264a !important;
+}
+
+.navbar.content-navbar .nav-links>a:hover {
+    color: #d6ad60 !important;
 }
 
 /* =========================================
@@ -80,7 +111,7 @@
 }
 
 /* =========================================
-   LOGO - LEFT
+   LOGO
 ========================================= */
 
 .navbar .brand-logo {
@@ -126,7 +157,7 @@
 }
 
 /* =========================================
-   DESKTOP NAVIGATION - RIGHT
+   DESKTOP NAVIGATION
 ========================================= */
 
 .navbar .nav-links {
@@ -152,7 +183,7 @@
     transition: color 0.25s ease;
 }
 
-/* RED HOVER UNDERLINE */
+/* GOLD HOVER UNDERLINE */
 
 .navbar .nav-links>a::after {
     position: absolute;
@@ -163,16 +194,22 @@
     height: 2px;
 
     content: "";
-    background: #d62828;
+    background: #d6ad60;
 
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.25s ease;
 }
 
+.navbar .nav-links>a:hover {
+    color: #e6c47e;
+}
+
 .navbar .nav-links>a:hover::after {
     transform: scaleX(1);
 }
+
+
 
 /* =========================================
    MOBILE BUTTON HIDDEN ON DESKTOP
@@ -270,7 +307,7 @@
         cursor: pointer;
     }
 
-    /* DROPDOWN */
+    /* MOBILE DROPDOWN */
 
     .navbar .nav-links {
         position: absolute;
@@ -297,7 +334,7 @@
         min-height: 47px;
         padding: 13px 4px;
 
-        color: #08264a;
+        color: #08264a !important;
         border-bottom: 1px solid rgba(8, 38, 74, 0.12);
 
         font-size: 0.95rem;
@@ -310,15 +347,17 @@
     /* MENU OPEN - WHITE NAVBAR */
 
     .navbar.menu-open,
-    .navbar.menu-open.scrolling-up,
-    .navbar.menu-open.inner-page {
+    .navbar.menu-open.inner-page,
+    .navbar.menu-open.other-page,
+    .navbar.menu-open.content-navbar,
+    .navbar.menu-open.scrolling-up {
         background: #ffffff !important;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
     }
 
     .navbar.menu-open .brand-logo strong,
     .navbar.menu-open .brand-logo small {
-        color: #08264a;
+        color: #08264a !important;
     }
 
     .navbar.menu-open .menu-toggle {
@@ -328,11 +367,11 @@
     }
 
     .navbar.menu-open .nav-links {
-        background: #ffffff;
+        background: #ffffff !important;
     }
 
     .navbar.menu-open .nav-links>a {
-        color: #08264a;
+        color: #08264a !important;
     }
 }
 
@@ -373,118 +412,4 @@
     .navbar *::after {
         transition: none !important;
     }
-}
-
-/* LIGHT CHARCOAL NAVBAR ON ALL INNER PAGES */
-.navbar.inner-page {
-    background: rgba(42, 45, 50, 0.88) !important;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12) !important;
-}
-
-/* SCROLL UP - SLIGHTLY STRONGER CHARCOAL */
-.navbar.inner-page.scrolling-up {
-    background: rgba(48, 51, 56, 0.94) !important;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16) !important;
-}
-
-/* HERO PAGE ALWAYS TRANSPARENT */
-.navbar.home-page,
-.navbar.home-page.scrolling-up {
-    background: transparent !important;
-    box-shadow: none !important;
-}
-
-/* MOBILE MENU REMAINS WHITE */
-@media (max-width: 760px) {
-
-    .navbar.menu-open,
-    .navbar.menu-open.inner-page,
-    .navbar.menu-open.scrolling-up {
-        background: #ffffff !important;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
-    }
-}
-
-/* CHARCOAL BACKGROUND WHEN SCROLLING UP */
-.navbar.other-page.scrolling-up {
-    background-color: #34383e !important;
-    background-image: none !important;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18) !important;
-
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-}
-
-/* OTHER PAGES - NORMAL STATE */
-.navbar.other-page:not(.scrolling-up) {
-    background-color: #34383e !important;
-}
-
-/* HERO PAGE - ALWAYS TRANSPARENT */
-.navbar.home-page,
-.navbar.home-page.scrolling-up {
-    background: transparent !important;
-    box-shadow: none !important;
-}
-
-/* MOBILE MENU - WHITE */
-@media (max-width: 760px) {
-    .navbar.menu-open {
-        background: #ffffff !important;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
-    }
-}
-
-/* =========================================
-   HERO SECTION - TRANSPARENT NAVBAR
-========================================= */
-
-.navbar.hero-transparent {
-    background: transparent !important;
-    box-shadow: none !important;
-}
-
-/* =========================================
-   ALL OTHER SECTIONS - WHITE NAVBAR
-========================================= */
-
-.navbar.content-navbar {
-    background: #ffffff !important;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.10) !important;
-}
-
-/* NAVIGATION TEXT ON WHITE BACKGROUND */
-
-.navbar.content-navbar .brand-logo strong,
-.navbar.content-navbar .brand-logo small,
-.navbar.content-navbar .nav-links>a {
-    color: #08264a !important;
-}
-
-/* HAMBURGER ON WHITE BACKGROUND */
-
-.navbar.content-navbar .menu-toggle {
-    color: #08264a;
-    background: transparent;
-    border-color: #08264a;
-}
-
-/* MOBILE DROPDOWN */
-
-@media (max-width: 760px) {
-    .navbar.content-navbar .nav-links {
-        background: #ffffff !important;
-    }
-
-    .navbar.content-navbar.menu-open {
-        background: #ffffff !important;
-    }
-}
-
-/* SCROLL DOWN HIDE */
-.navbar.scrolled {
-    transform: translateY(-100%);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
 }

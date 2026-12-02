@@ -1,6 +1,6 @@
 /* =====================================
    ABOUT SECTION
-   Mushad Hardware and Construction Store
+   MUSHAD - NAVY / GOLD / WHITE
 ===================================== */
 
 .about-section {
@@ -76,10 +76,10 @@
     height: 7px;
     flex-shrink: 0;
     border-radius: 50%;
-    background: #d62828;
+    background: #d6ad60;
 }
 
-/* TRANSPARENT SOUND ICON - TOP RIGHT */
+/* SOUND ICON */
 
 .about-sound-control {
     position: absolute;
@@ -114,7 +114,7 @@
     background: rgba(255, 255, 255, 0.18);
 }
 
-/* TRANSPARENT PLAY / PAUSE ICON - BOTTOM RIGHT */
+/* PLAY / PAUSE ICON */
 
 .about-play-control {
     position: absolute;
@@ -146,7 +146,7 @@
 
 .about-sound-control:focus-visible,
 .about-play-control:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid #d6ad60;
     outline-offset: 2px;
 }
 
@@ -204,8 +204,8 @@
     justify-content: center;
     width: 42px;
     height: 42px;
-    color: #d62828;
-    background: #fff0e5;
+    color: #d6ad60;
+    background: #fbf5e9;
     border-radius: 12px;
 }
 
@@ -233,7 +233,7 @@
 .about-copy .eyebrow {
     display: inline-block;
     margin-bottom: 12px;
-    color: #d62828;
+    color: #d6ad60;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -241,14 +241,14 @@
 
 .about-copy h2 {
     margin: 0 0 18px;
-    color: #202020;
+    color: #08264a;
     font-size: clamp(30px, 3vw, 42px);
     font-weight: 800;
     line-height: 1.2;
 }
 
 .about-copy h2 span {
-    color: #d62828;
+    color: #d6ad60;
 }
 
 .about-copy>p {
@@ -297,9 +297,8 @@
 
 .strength-fallback-icon {
     background: transparent;
-    color: #D62828;
+    color: #d6ad60;
 }
-
 
 .strength-fallback-icon.fallback-visible {
     display: block;
@@ -307,7 +306,7 @@
 
 .strength-item h3 {
     margin: 1px 0 4px;
-    color: #222;
+    color: #08264a;
     font-size: 15px;
 }
 
@@ -326,18 +325,25 @@
     justify-content: center;
     min-height: 46px;
     padding: 12px 22px;
-    color: #fff;
+
+    color: #08264a;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 800;
     text-decoration: none;
-    background: #d62828;
-    border: 1px solid #d62828;
+
+    background: #d6ad60;
+    border: 1px solid #d6ad60;
     border-radius: 8px;
-    transition: background 0.2s ease, transform 0.2s ease;
+
+    transition: background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .about-copy .btn:hover {
-    background: #b91f24;
+    color: #fff;
+    background: #b88b3e;
+    border-color: #b88b3e;
     transform: translateY(-2px);
 }
 
@@ -441,6 +447,8 @@
         transition: none;
     }
 }
+
+/* SCROLL POSITION */
 
 #about {
     scroll-margin-top: 0px;

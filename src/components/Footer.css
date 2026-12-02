@@ -46,8 +46,8 @@
     width: 46px;
     height: 46px;
     flex-shrink: 0;
-    color: #ffffff;
-    background: #D62828;
+    color: #08264a;
+    background: #d6ad60;
     border-radius: 9px;
 }
 
@@ -107,7 +107,7 @@
     width: 38px;
     height: 3px;
     content: "";
-    background: #D62828;
+    background: #d6ad60;
     border-radius: 3px;
 }
 
@@ -129,14 +129,14 @@
 }
 
 .footer .footer-grid>div>a:not(.brand-logo):hover {
-    color: #ff6262;
+    color: #d6ad60;
     transform: translateX(3px);
 }
 
 .footer .footer-grid>div>a svg {
     flex-shrink: 0;
     margin-top: 3px;
-    color: #ff6262;
+    color: #d6ad60;
 }
 
 /* Copyright row */
@@ -165,8 +165,8 @@
     height: 42px;
     flex-shrink: 0;
     color: #ffffff;
-    background: #D62828;
-    border: 1px solid #D62828;
+    background: #d6ad60;
+    border: 1px solid #d6ad60;
     border-radius: 8px;
     text-decoration: none;
     transition:
@@ -175,7 +175,7 @@
 }
 
 .footer .back-top:hover {
-    background: #B91F24;
+    background: #d6ad60;
     transform: translateY(-3px);
 }
 
