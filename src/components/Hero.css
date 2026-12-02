@@ -1,437 +1,502 @@
-
-/* ========================================
-   MUSHAD HARDWARE AND CONSTRUCTION STORE
-   FULL-SCREEN RESPONSIVE HERO
-======================================== */
+/* =========================================
+   MUSHAD CONSTRUCTION
+   FLUID RESPONSIVE PREMIUM HERO
+========================================= */
 
 .hero {
-  position: relative;
-  isolation: isolate;
+    position: relative;
+    isolation: isolate;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
 
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  min-height: 560px;
-  max-height: 1000px;
+    width: 100%;
+    height: clamp(560px, 88svh, 900px);
 
-  padding: 78px 0 20px;
-  overflow: hidden;
+    padding: clamp(75px, 10vh, 100px) 0 35px;
+    overflow: hidden;
 
-  background: #202124;
-  color: #ffffff;
+    background: #17283c;
+    color: #ffffff;
 }
 
-/* FULL-SCREEN BACKGROUND SLIDER */
+/* =========================================
+   BACKGROUND SLIDER
+========================================= */
+
 .hero-background {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
 }
 
 .hero-slider-track {
-  display: flex;
-  width: 700%;
-  height: 100%;
-  will-change: transform;
+    display: flex;
+    width: 700%;
+    height: 100%;
+    will-change: transform;
 }
 
 .hero-slider-track.slider-animated {
-  transition: transform 0.8s ease-in-out;
+    transition: transform 0.9s ease-in-out;
 }
 
 .hero-slider-track.slider-reset {
-  transition: none;
+    transition: none;
 }
 
 .hero-slide {
-  position: relative;
-  flex: 0 0 calc(100% / 7);
-  width: calc(100% / 7);
-  min-width: 0;
-  height: 100%;
-  overflow: hidden;
+    position: relative;
+
+    flex: 0 0 calc(100% / 7);
+    width: calc(100% / 7);
+    min-width: 0;
+    height: 100%;
+
+    overflow: hidden;
 }
 
 .hero-slide img {
-  position: absolute;
-  inset: 0;
+    position: absolute;
+    inset: 0;
 
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
 
-  object-fit: cover;
-  object-position: center;
+    object-fit: cover;
+    object-position: center center;
 }
 
-/* DARK OVERLAY */
+/* =========================================
+   DARK OVERLAY
+========================================= */
+
 .hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
 
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.72) 0%,
-    rgba(0, 0, 0, 0.48) 50%,
-    rgba(0, 0, 0, 0.40) 100%
-  );
+    background: linear-gradient(90deg,
+            rgba(5, 17, 31, 0.88) 0%,
+            rgba(5, 17, 31, 0.72) 32%,
+            rgba(5, 17, 31, 0.35) 65%,
+            rgba(5, 17, 31, 0.12) 100%);
 }
 
-/* CENTERED CONTENT ON IMAGE */
+/* =========================================
+   HERO CONTENT
+========================================= */
+
 .hero-content {
-  position: relative;
-  z-index: 1;
+    position: absolute;
+    top: 50%;
+    left: clamp(24px, 8vw, 120px);
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+    z-index: 2;
 
-  width: min(1100px, 90%);
-  max-height: 100%;
-  margin: 0 auto;
-  padding: 20px 0 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 
-  text-align: center;
-  animation: heroFadeUp 0.7s ease both;
+    width: min(680px, 80%);
+    padding: 15px 0;
+
+    text-align: left;
+
+    transform: translateY(-50%);
+    animation: heroFadeUp 0.9s ease both;
 }
 
-/* SMALL TOP LABEL */
-.hero-eyebrow {
-  display: inline-block;
-  margin: 0 0 18px;
+/* =========================================
+   RESPONSIVE MAIN HEADING
+========================================= */
 
-  color: #d62828;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 2.5px;
-  line-height: 1.6;
-  text-transform: uppercase;
+.hero-heading {
+    max-width: 12ch;
+    margin: 0;
+
+    color: #ffffff;
+
+    font-family: "Lato", "Myriad Pro", sans-serif;
+    font-size: clamp(2.3rem, 5.5vw, 4.8rem);
+    font-weight: 900;
+
+    line-height: 1.08;
+    letter-spacing: clamp(-2px, -0.12vw, -0.7px);
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.75),
+        0 8px 25px rgba(0, 0, 0, 0.65),
+        0 15px 40px rgba(0, 0, 0, 0.35);
 }
 
-/* MAIN HEADING */
-.hero-content h1 {
-  max-width: 1050px;
-  margin: 0;
+/* =========================================
+   BUTTONS
+========================================= */
 
-  color: #ffffff;
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(2.3rem, 4.8vw, 4.3rem);
-  font-weight: 900;
-  line-height: 1.12;
-  letter-spacing: -1.5px;
-  text-transform: uppercase;
-
-  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.45);
-}
-
-.hero-content h1 span {
-  display: block;
-  margin-top: 7px;
-  color: #d62828;
-}
-
-/* TAGLINE */
-.hero-tagline {
-  max-width: 850px;
-  margin: 19px 0 0;
-
-  color: #ffffff;
-  font-size: clamp(1rem, 1.7vw, 1.3rem);
-  font-weight: 700;
-  line-height: 1.5;
-
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-}
-
-/* DESCRIPTION */
-.hero-description {
-  max-width: 720px;
-  margin: 10px 0 0;
-
-  color: #f1f1f1;
-  font-size: 0.96rem;
-  line-height: 1.7;
-
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
-}
-
-/* BUTTONS */
 .hero-buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
 
-  gap: 14px;
-  margin-top: 25px;
+    gap: clamp(9px, 1.2vw, 15px);
+    margin-top: clamp(20px, 3vw, 34px);
 }
 
 .hero-buttons .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
 
-  min-height: 47px;
-  padding: 12px 22px;
+    min-height: clamp(43px, 4vw, 51px);
+    padding: 11px clamp(13px, 1.8vw, 23px);
 
-  border: 1px solid transparent;
-  border-radius: 7px;
+    border: 1px solid transparent;
+    border-radius: 5px;
 
-  font-size: 0.94rem;
-  font-weight: 700;
-  text-decoration: none;
+    font-family: "Lato", sans-serif;
+    font-size: clamp(0.78rem, 1vw, 0.94rem);
+    font-weight: 800;
 
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 /* PRIMARY BUTTON */
+
 .hero-buttons .btn-primary {
-  color: #ffffff;
-  background: #d62828;
-  border-color: #d62828;
+    color: #ffffff;
+    background: #d62828;
+    border-color: #d62828;
 }
 
 .hero-buttons .btn-primary:hover {
-  color: #ffffff;
-  background: #b91f24;
-  border-color: #b91f24;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(214, 40, 40, 0.3);
+    color: #ffffff;
+    background: #b91f24;
+    border-color: #b91f24;
+
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(214, 40, 40, 0.3);
 }
 
 /* SECONDARY BUTTON */
-.hero-buttons .btn-secondary {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.10);
-  border-color: rgba(255, 255, 255, 0.8);
 
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+.hero-buttons .btn-secondary {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.85);
 }
 
 .hero-buttons .btn-secondary:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.2);
-  border-color: #ffffff;
-  transform: translateY(-2px);
+    color: #17283c;
+    background: #ffffff;
+    border-color: #ffffff;
+
+    transform: translateY(-3px);
 }
 
-/* SLIDER DOTS */
-.hero-slider-dots {
-  position: absolute;
-  right: 0;
-  bottom: 20px;
-  left: 0;
-  z-index: 2;
+/* =========================================
+   SLIDER DOTS
+========================================= */
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
+.hero-slider-dots {
+    position: absolute;
+    right: clamp(20px, 8vw, 120px);
+    bottom: clamp(18px, 3vh, 28px);
+
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
 }
 
 .hero-slider-dot {
-  flex: 0 0 9px;
-  width: 9px;
-  height: 9px;
-  padding: 0;
+    flex: 0 0 9px;
 
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 50%;
+    width: 9px;
+    height: 9px;
+    padding: 0;
 
-  cursor: pointer;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
 
-  transition:
-    width 0.2s ease,
-    background 0.2s ease;
+    cursor: pointer;
+
+    transition:
+        width 0.25s ease,
+        background 0.25s ease;
 }
 
 .hero-slider-dot.active {
-  flex-basis: 25px;
-  width: 25px;
+    flex-basis: 27px;
+    width: 27px;
 
-  background: #d62828;
-  border-color: #d62828;
-  border-radius: 10px;
+    background: #d62828;
+    border-color: #d62828;
+    border-radius: 10px;
 }
 
-/* ENTRANCE ANIMATION */
+/* =========================================
+   ENTRANCE ANIMATION
+========================================= */
+
 @keyframes heroFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(calc(-50% + 25px));
+    }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    to {
+        opacity: 1;
+        transform: translateY(-50%);
+    }
 }
 
-/* SHORT DESKTOP SCREENS */
-@media (min-width: 761px) and (max-height: 750px) {
-  .hero {
-    min-height: 500px;
-    padding-top: 75px;
-  }
+/* =========================================
+   TABLET
+========================================= */
 
-  .hero-content {
-    padding: 10px 0 35px;
-  }
-
-  .hero-eyebrow {
-    margin-bottom: 10px;
-    font-size: 0.72rem;
-  }
-
-  .hero-content h1 {
-    font-size: clamp(2rem, 4vw, 3.2rem);
-  }
-
-  .hero-tagline {
-    margin-top: 12px;
-    font-size: 1rem;
-  }
-
-  .hero-description {
-    margin-top: 7px;
-    font-size: 0.88rem;
-  }
-
-  .hero-buttons {
-    gap: 10px;
-    margin-top: 16px;
-  }
-
-  .hero-buttons .btn {
-    min-height: 42px;
-    padding: 10px 17px;
-  }
-}
-
-/* TABLET */
 @media (max-width: 900px) {
-  .hero {
-    min-height: 560px;
-  }
 
-  .hero-content {
-    width: 90%;
-  }
+    .hero {
+        height: clamp(540px, 82svh, 780px);
+    }
 
-  .hero-content h1 {
-    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
-  }
+    .hero-content {
+        left: 7%;
+        width: 86%;
+    }
 
-  .hero-description {
-    max-width: 620px;
-  }
+    .hero-heading {
+        font-size: clamp(2.2rem, 6vw, 3.8rem);
+    }
+
+    .hero-overlay {
+        background: linear-gradient(90deg,
+                rgba(5, 17, 31, 0.86) 0%,
+                rgba(5, 17, 31, 0.65) 55%,
+                rgba(5, 17, 31, 0.3) 100%);
+    }
 }
 
-/* MOBILE */
-@media (max-width: 560px) {
-  .hero {
-    height: 100vh;
-    height: 100svh;
-    min-height: 580px;
-    max-height: none;
+/* =========================================
+   SHORT DESKTOP SCREENS
+========================================= */
 
-    padding: 75px 0 20px;
-  }
+@media (min-width: 761px) and (max-height: 750px) {
 
-  .hero-content {
-    width: 90%;
-    padding: 15px 0 35px;
-  }
+    .hero {
+        height: clamp(500px, 90svh, 680px);
+    }
 
-  .hero-eyebrow {
-    margin-bottom: 14px;
-    font-size: 0.66rem;
-    letter-spacing: 1.5px;
-  }
+    .hero-heading {
+        font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    }
 
-  .hero-content h1 {
-    font-size: clamp(1.8rem, 7.6vw, 2.5rem);
-    line-height: 1.16;
-    letter-spacing: -0.7px;
-  }
-
-  .hero-content h1 span {
-    margin-top: 5px;
-  }
-
-  .hero-tagline {
-    margin-top: 15px;
-    font-size: 0.96rem;
-    line-height: 1.5;
-  }
-
-  .hero-description {
-    margin-top: 9px;
-    font-size: 0.86rem;
-    line-height: 1.6;
-  }
-
-  .hero-buttons {
-    width: 100%;
-    gap: 10px;
-    margin-top: 20px;
-  }
-
-  .hero-buttons .btn {
-    min-height: 44px;
-    padding: 11px 14px;
-    font-size: 0.84rem;
-  }
-
-  .hero-slider-dots {
-    bottom: 16px;
-  }
+    .hero-buttons {
+        margin-top: 22px;
+    }
 }
 
-/* EXTRA-SMALL PHONES */
-@media (max-width: 380px) {
-  .hero-content h1 {
-    font-size: 1.75rem;
-  }
+/* =========================================
+   MOBILE
+========================================= */
 
-  .hero-buttons {
-    flex-direction: column;
-    align-items: stretch;
-  }
+@media (max-width: 760px) {
 
-  .hero-buttons .btn {
-    width: 100%;
-  }
+    .hero {
+        height: clamp(470px, 72svh, 680px);
+        min-height: 0;
+
+        padding: 75px 0 30px;
+    }
+
+    .hero-content {
+        top: 50%;
+        left: 7%;
+
+        width: 86%;
+        padding: 10px 0;
+
+        transform: translateY(-50%);
+    }
+
+    .hero-heading {
+        max-width: 13ch;
+
+        font-size: clamp(1.9rem, 7vw, 2.9rem);
+        line-height: 1.13;
+        letter-spacing: -0.8px;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+        margin-top: clamp(17px, 4vw, 24px);
+    }
+
+    .hero-buttons .btn {
+        min-height: 43px;
+        padding: 10px clamp(11px, 3vw, 16px);
+        font-size: clamp(0.76rem, 2.5vw, 0.86rem);
+    }
+
+    .hero-buttons .btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .hero-slider-dots {
+        right: 0;
+        bottom: 17px;
+        left: 0;
+
+        gap: 8px;
+    }
+
+    .hero-slider-dot {
+        width: 8px;
+        height: 8px;
+        flex-basis: 8px;
+    }
+
+    .hero-slider-dot.active {
+        width: 23px;
+        flex-basis: 23px;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(90deg,
+                rgba(5, 17, 31, 0.88) 0%,
+                rgba(5, 17, 31, 0.70) 60%,
+                rgba(5, 17, 31, 0.42) 100%);
+    }
 }
 
-/* REDUCED MOTION */
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+
+    .hero {
+        height: clamp(450px, 70svh, 620px);
+    }
+
+    .hero-content {
+        left: 6%;
+        width: 88%;
+    }
+
+    .hero-heading {
+        font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+        line-height: 1.13;
+    }
+
+    .hero-buttons {
+        gap: 9px;
+    }
+
+    .hero-buttons .btn {
+        min-height: 41px;
+        padding: 9px 11px;
+        font-size: 0.76rem;
+    }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 350px) {
+
+    .hero-content {
+        left: 6%;
+        width: 88%;
+    }
+
+    .hero-heading {
+        font-size: clamp(1.75rem, 8vw, 2.2rem);
+    }
+
+    .hero-buttons {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-top: 17px;
+    }
+
+    .hero-buttons .btn {
+        min-height: 40px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-content {
-    animation: none;
-  }
 
-  .hero-slider-track.slider-animated {
-    transition: none;
-  }
+    .hero-content {
+        animation: none;
+    }
 
-  .hero-buttons .btn {
-    transition: none;
-  }
+    .hero-slider-track.slider-animated {
+        transition: none;
+    }
+
+    .hero-buttons .btn,
+    .hero-slider-dot {
+        transition: none;
+    }
+}
+
+
+/* FINAL HERO HEADING SIZE */
+
+.hero-heading {
+    font-size: clamp(2rem, 3.5vw, 3rem) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.8px;
+    max-width: 13ch;
+}
+
+@media (max-width: 900px) {
+    .hero-heading {
+        font-size: 2.3rem !important;
+    }
+}
+
+@media (max-width: 760px) {
+    .hero-heading {
+        font-size: 1.9rem !important;
+    }
+}
+
+@media (max-width: 420px) {
+    .hero-heading {
+        font-size: 1.65rem !important;
+    }
+}
+
+@media (max-width: 350px) {
+    .hero-heading {
+        font-size: 1.5rem !important;
+    }
 }

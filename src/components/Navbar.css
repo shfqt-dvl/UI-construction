@@ -1,368 +1,490 @@
+/* =========================================
+   MUSHAD CONSTRUCTION - NAVBAR
+========================================= */
 
-/* =====================================
-   NAVBAR
-   Mushad Hardware and Construction Store
-   Transparent + Scroll Responsive
-===================================== */
-
-/* MAIN NAVBAR */
 .navbar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
 
-  width: 100%;
-  background: transparent;
+    border: none;
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 
-  /* Remove line between navbar and hero */
-  border: none;
-  border-bottom: none;
-  outline: none;
-  box-shadow: none;
-
-  transition:
-    background 0.3s ease,
-    box-shadow 0.3s ease,
-    backdrop-filter 0.3s ease;
+    transition:
+        transform 0.35s ease,
+        opacity 0.35s ease,
+        background 0.25s ease,
+        visibility 0.35s ease;
 }
 
-/* NAVBAR AFTER SCROLL */
+/* =========================================
+   HOME PAGE - FULL TRANSPARENT
+========================================= */
+
+.navbar.home-page {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* =========================================
+   OTHER PAGES - LIGHT BLACK BACKGROUND
+========================================= */
+
+.navbar.inner-page {
+    background: rgba(0, 0, 0, 0.55) !important;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Scroll up on other pages */
+.navbar.inner-page.scrolling-up {
+    background: rgba(0, 0, 0, 0.65) !important;
+}
+
+/* Home remains transparent even while scrolling up */
+.navbar.home-page.scrolling-up {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* =========================================
+   SCROLL DOWN - HIDE NAVBAR
+========================================= */
+
 .navbar.scrolled {
-  position: fixed;
-  top: 0;
-  left: 0;
-
-  background: rgba(20, 20, 20, 0.90);
-
-  /* No border line while scrolling */
-  border: none;
-  border-bottom: none;
-  outline: none;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
-
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
-/* INNER CONTAINER */
+/* =========================================
+   INNER CONTAINER
+========================================= */
+
 .navbar .nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
 
-  width: 80%;
-  max-width: 1600px;
-  min-height: 78px;
-  margin-inline: auto;
+    width: 88%;
+    max-width: 1600px;
+    min-height: 88px;
+
+    margin: 0 auto;
 }
 
-/* STORE LOGO */
-.navbar .brand-logo {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 11px;
+/* =========================================
+   LOGO - LEFT
+========================================= */
 
-  color: #ffffff;
-  text-decoration: none;
+.navbar .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 11px;
+
+    margin-right: auto;
+    color: #ffffff;
+    text-decoration: none;
 }
 
 .navbar .shop-logo {
-  display: block;
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  object-fit: contain;
+    display: block;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    object-fit: contain;
 }
 
-.navbar .brand-logo > .brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.navbar .brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
 }
 
 .navbar .brand-logo strong {
-  color: #ffffff;
-  font-family: "Manrope", sans-serif;
-  font-size: 1.18rem;
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: 0.5px;
+    color: #ffffff;
+    font-family: "Lato", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 1px;
 }
 
 .navbar .brand-logo small {
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  line-height: 1.4;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.4;
 }
 
-/* NAVIGATION LINKS */
+/* =========================================
+   DESKTOP NAVIGATION - RIGHT
+========================================= */
+
 .navbar .nav-links {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 27px;
-}
-
-.navbar .nav-links > a {
-  position: relative;
-  padding-block: 8px;
-
-  color: #ffffff;
-  font-size: 0.92rem;
-  font-weight: 600;
-  text-decoration: none;
-
-  transition: color 0.25s ease;
-}
-
-.navbar .nav-links > a:not(.nav-mobile-call)::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-
-  height: 2px;
-  content: "";
-
-  background: #ff4545;
-  transform: scaleX(0);
-  transform-origin: left;
-
-  transition: transform 0.25s ease;
-}
-
-.navbar .nav-links > a:hover {
-  color: #ff7777;
-}
-
-.navbar .nav-links > a:not(.nav-mobile-call):hover::after {
-  transform: scaleX(1);
-}
-
-/* DESKTOP PHONE BUTTON */
-.navbar .nav-call {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  gap: 9px;
-
-  min-height: 44px;
-  padding: 10px 15px;
-
-  color: #ffffff;
-  background: #d62828;
-  border: 1px solid #d62828;
-  border-radius: 7px;
-
-  font-size: 0.88rem;
-  font-weight: 700;
-  text-decoration: none;
-
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.navbar .nav-call:hover {
-  color: #ffffff;
-  background: #b91f24;
-  border-color: #b91f24;
-  box-shadow: 0 6px 16px rgba(214, 40, 40, 0.3);
-  transform: translateY(-2px);
-}
-
-/* MOBILE-ONLY ELEMENTS */
-.navbar .menu-toggle,
-.navbar .nav-mobile-call {
-  display: none;
-}
-
-/* TABLET AND SMALLER LAPTOPS */
-@media (max-width: 950px) {
-  .navbar .nav-inner {
-    gap: 15px;
-  }
-
-  .navbar .nav-links {
-    gap: 17px;
-  }
-
-  .navbar .brand-logo strong {
-    font-size: 1.05rem;
-  }
-
-  .navbar .brand-logo small {
-    font-size: 0.59rem;
-  }
-
-  .navbar .nav-call {
-    padding-inline: 12px;
-    font-size: 0.82rem;
-  }
-}
-
-/* MOBILE NAVIGATION */
-@media (max-width: 760px) {
-  .navbar .nav-inner {
-    width: 90%;
-    min-height: 70px;
-    gap: 12px;
-  }
-
-  .navbar .shop-logo,
-  .navbar .logo-icon {
-    width: 42px;
-    height: 42px;
-  }
-
-  .navbar .brand-logo {
-    gap: 9px;
-  }
-
-  .navbar .brand-logo strong {
-    font-size: 1.03rem;
-  }
-
-  .navbar .brand-logo small {
-    font-size: 0.56rem;
-    letter-spacing: 0.5px;
-  }
-
-  /* Hide desktop call button */
-  .navbar .nav-call {
-    display: none;
-  }
-
-  /* HAMBURGER BUTTON */
-  .navbar .menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 43px;
-    height: 43px;
-    flex-shrink: 0;
-    padding: 0;
-
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 8px;
-
-    cursor: pointer;
-
-    transition:
-      color 0.2s ease,
-      background 0.2s ease;
-  }
-
-  .navbar .menu-toggle:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.22);
-  }
-
-  /* MOBILE DROPDOWN */
-  .navbar .nav-links {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-
-    display: none;
-    align-items: stretch;
-    flex-direction: column;
-    gap: 0;
-
-    padding: 10px 5% 18px;
-
-    background: rgba(22, 22, 22, 0.97);
-    border: none;
-    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.18);
-  }
-
-  /* Show menu when hamburger is clicked */
-  .navbar .nav-links.nav-links-open {
-    display: flex;
-  }
-
-  .navbar .nav-links > a {
     display: flex;
     align-items: center;
-    min-height: 47px;
-    padding: 12px 4px;
+    justify-content: flex-end;
+    gap: clamp(16px, 2.1vw, 30px);
+}
 
-    color: #ffffff;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 0.96rem;
-  }
-
-  .navbar .nav-links > a:not(.nav-mobile-call)::after {
-    display: none;
-  }
-
-  .navbar .nav-links > a:hover {
-    color: #ff7777;
-  }
-
-  /* PHONE BUTTON INSIDE MOBILE MENU */
-  .navbar .nav-links > .nav-mobile-call {
+.navbar .nav-links>a {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 9px;
 
-    margin-top: 13px;
-    padding: 12px 16px;
+    padding: 10px 0;
 
     color: #ffffff;
-    background: #d62828;
-    border: 0;
-    border-radius: 7px;
-
+    font-family: "Lato", sans-serif;
+    font-size: 0.91rem;
     font-weight: 700;
     text-decoration: none;
-  }
 
-  .navbar .nav-links > .nav-mobile-call:hover {
-    color: #ffffff;
-    background: #b91f24;
-  }
+    transition: color 0.25s ease;
 }
 
-/* EXTRA-SMALL PHONES */
+/* RED HOVER UNDERLINE */
+
+.navbar .nav-links>a::after {
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    content: "";
+    background: #d62828;
+
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.navbar .nav-links>a:hover::after {
+    transform: scaleX(1);
+}
+
+/* =========================================
+   MOBILE BUTTON HIDDEN ON DESKTOP
+========================================= */
+
+.navbar .menu-toggle {
+    display: none;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) and (min-width: 761px) {
+
+    .navbar .nav-inner {
+        width: 94%;
+        gap: 14px;
+        min-height: 80px;
+    }
+
+    .navbar .shop-logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    .navbar .brand-logo {
+        gap: 8px;
+    }
+
+    .navbar .brand-logo strong {
+        font-size: 1.08rem;
+    }
+
+    .navbar .brand-logo small {
+        font-size: 0.53rem;
+    }
+
+    .navbar .nav-links {
+        gap: 15px;
+    }
+
+    .navbar .nav-links>a {
+        font-size: 0.82rem;
+    }
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 760px) {
+
+    .navbar .nav-inner {
+        width: 90%;
+        min-height: 72px;
+        gap: 12px;
+    }
+
+    .navbar .shop-logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .navbar .brand-logo {
+        gap: 9px;
+    }
+
+    .navbar .brand-logo strong {
+        font-size: 1.08rem;
+    }
+
+    .navbar .brand-logo small {
+        font-size: 0.54rem;
+        letter-spacing: 0.6px;
+    }
+
+    /* HAMBURGER */
+
+    .navbar .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 43px;
+        height: 43px;
+        flex-shrink: 0;
+        padding: 0;
+
+        color: #ffffff;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        border-radius: 6px;
+
+        cursor: pointer;
+    }
+
+    /* DROPDOWN */
+
+    .navbar .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        padding: 12px 5% 20px;
+
+        background: #ffffff;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .navbar .nav-links.nav-links-open {
+        display: flex;
+    }
+
+    .navbar .nav-links>a {
+        min-height: 47px;
+        padding: 13px 4px;
+
+        color: #08264a;
+        border-bottom: 1px solid rgba(8, 38, 74, 0.12);
+
+        font-size: 0.95rem;
+    }
+
+    .navbar .nav-links>a::after {
+        display: none;
+    }
+
+    /* MENU OPEN - WHITE NAVBAR */
+
+    .navbar.menu-open,
+    .navbar.menu-open.scrolling-up,
+    .navbar.menu-open.inner-page {
+        background: #ffffff !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar.menu-open .brand-logo strong,
+    .navbar.menu-open .brand-logo small {
+        color: #08264a;
+    }
+
+    .navbar.menu-open .menu-toggle {
+        color: #08264a;
+        background: transparent;
+        border-color: #08264a;
+    }
+
+    .navbar.menu-open .nav-links {
+        background: #ffffff;
+    }
+
+    .navbar.menu-open .nav-links>a {
+        color: #08264a;
+    }
+}
+
+/* =========================================
+   EXTRA SMALL PHONES
+========================================= */
+
 @media (max-width: 360px) {
-  .navbar .nav-inner {
-    width: 94%;
-    gap: 8px;
-  }
 
-  .navbar .brand-logo strong {
-    font-size: 0.94rem;
-  }
+    .navbar .nav-inner {
+        width: 94%;
+        gap: 8px;
+    }
 
-  .navbar .brand-logo small {
-    font-size: 0.49rem;
-  }
+    .navbar .shop-logo {
+        width: 38px;
+        height: 38px;
+    }
 
-  .navbar .shop-logo,
-  .navbar .logo-icon {
-    width: 38px;
-    height: 38px;
-  }
+    .navbar .brand-logo strong {
+        font-size: 0.96rem;
+    }
+
+    .navbar .brand-logo small {
+        font-size: 0.48rem;
+    }
 }
 
-/* ACCESSIBILITY */
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
-  .navbar *,
-  .navbar *::before,
-  .navbar *::after {
-    transition: none !important;
-  }
+
+    .navbar,
+    .navbar *,
+    .navbar *::before,
+    .navbar *::after {
+        transition: none !important;
+    }
+}
+
+/* LIGHT CHARCOAL NAVBAR ON ALL INNER PAGES */
+.navbar.inner-page {
+    background: rgba(42, 45, 50, 0.88) !important;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* SCROLL UP - SLIGHTLY STRONGER CHARCOAL */
+.navbar.inner-page.scrolling-up {
+    background: rgba(48, 51, 56, 0.94) !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16) !important;
+}
+
+/* HERO PAGE ALWAYS TRANSPARENT */
+.navbar.home-page,
+.navbar.home-page.scrolling-up {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* MOBILE MENU REMAINS WHITE */
+@media (max-width: 760px) {
+
+    .navbar.menu-open,
+    .navbar.menu-open.inner-page,
+    .navbar.menu-open.scrolling-up {
+        background: #ffffff !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+    }
+}
+
+/* CHARCOAL BACKGROUND WHEN SCROLLING UP */
+.navbar.other-page.scrolling-up {
+    background-color: #34383e !important;
+    background-image: none !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18) !important;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* OTHER PAGES - NORMAL STATE */
+.navbar.other-page:not(.scrolling-up) {
+    background-color: #34383e !important;
+}
+
+/* HERO PAGE - ALWAYS TRANSPARENT */
+.navbar.home-page,
+.navbar.home-page.scrolling-up {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* MOBILE MENU - WHITE */
+@media (max-width: 760px) {
+    .navbar.menu-open {
+        background: #ffffff !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+    }
+}
+
+/* =========================================
+   HERO SECTION - TRANSPARENT NAVBAR
+========================================= */
+
+.navbar.hero-transparent {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* =========================================
+   ALL OTHER SECTIONS - WHITE NAVBAR
+========================================= */
+
+.navbar.content-navbar {
+    background: #ffffff !important;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.10) !important;
+}
+
+/* NAVIGATION TEXT ON WHITE BACKGROUND */
+
+.navbar.content-navbar .brand-logo strong,
+.navbar.content-navbar .brand-logo small,
+.navbar.content-navbar .nav-links>a {
+    color: #08264a !important;
+}
+
+/* HAMBURGER ON WHITE BACKGROUND */
+
+.navbar.content-navbar .menu-toggle {
+    color: #08264a;
+    background: transparent;
+    border-color: #08264a;
+}
+
+/* MOBILE DROPDOWN */
+
+@media (max-width: 760px) {
+    .navbar.content-navbar .nav-links {
+        background: #ffffff !important;
+    }
+
+    .navbar.content-navbar.menu-open {
+        background: #ffffff !important;
+    }
+}
+
+/* SCROLL DOWN HIDE */
+.navbar.scrolled {
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
