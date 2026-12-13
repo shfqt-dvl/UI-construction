@@ -54,7 +54,7 @@ export default function Contact() {
     <ArrowUpRight className="contact-arrow" size={19} />
   </a>
 
-  <a className="contact-card" href="mailto:mushadconstruction@gmail.com">
+  <a className="contact-card" href="mailto:mushadconstruction.web@gmail.com">
     <span className="contact-icon">
       <img src="/Brands/gmail-img.png" alt="Email" />
     </span>

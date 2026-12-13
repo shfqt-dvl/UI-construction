@@ -11,7 +11,7 @@ export default function Footer() {
                     <a className="brand-logo" href="#home">
                         <img
                             className="shop-logo h-14"
-                            src="images/logo2.png"
+                            src="/logo.png"
                             alt="Mushad Hardware and Construction Store Logo"
                         />
                         <span>
